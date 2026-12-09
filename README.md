@@ -1,4 +1,4 @@
-<p align="center"><img src="public/img/wordmark.svg" height="72" alt="kidda-g" /></p>
+<p align="center"><img src="public/img/logo.svg" height="72" alt="Kidda-G" /></p>
 
 # Kidda-G: swipe, match, say kidda 👋
 
@@ -179,7 +179,7 @@ public/
   js/a11y.js         accessibility settings, announcements, keyboard shortcuts
   data/emoji.json    all emoji (npm run build:emoji regenerates it)
   img/stickers · img/gifs   built-in sticker packs and animated GIFs
-public/img/  logo: icon.svg, wordmark.svg, app icon (svg/png), PWA manifest
+public/img/  logo: logo.svg (lockup), logo-mark.svg (+ white/navy), wordmark.svg, app icons, favicon
 brand/       make_logo.py — regenerates the logo SVGs (text turned into vector outlines, Bagel Fat One font)
 private-uploads/  view-once media (never served statically, git-ignored)
 demo/        demo reel videos + status image (make-reels.sh regenerates them with ffmpeg)
@@ -230,11 +230,11 @@ Push notifications, real SMS OTP for phone login (for example with Twilio Verify
 | | |
 |---|---|
 | Name | **Kidda-G** ("kidda" is Punjabi slang for "how's it going?") |
-| Logo | The **hugging cats** as a die-cut sticker (`public/img/logo-mark.png`) next to a bouncy **rainbow wordmark** (`wordmark.svg`, Bagel Fat One). Each letter is a different colour and tilted, with a white sticker outline. The logo wiggles now and then, and stays still when reduce motion is on. |
-| App icon | The hugging-cats sticker on a sky gradient with sparkles: `icon-512.png`, `icon-192.png`, `icon-180.png`, `favicon.png` |
+| Logo | A **winking speech bubble**: "kidda?" means "how's it going?", and the wink is the flirty part. It's flat vector, readable from 16 px up. Files: `logo.svg` (mark and wordmark), `logo-white.svg` (for dark backgrounds), `logo-mark.svg` / `-white` / `-navy`, and `wordmark.svg` (Bricolage Grotesque ExtraBold, with a sky-blue dash). |
+| App icon | A white wink bubble on a sky-blue gradient: `icon-app.svg`, `icon-512.png`, `icon-192.png`, `icon-180.png`; `favicon.png` / `logo-mark.svg` for browser tabs |
 | Stickers | 12 built-in stickers with captions (`img/stickers`) and 8 animated GIFs (`img/gifs`), made from the duck, the squad and the hugging-cats photos |
 | Theme | Sky blue fading to white, with frosted-glass panels and a floating glass nav bar. Reels and call screens stay dark. |
 | Colours | Sky `#7cc8ff → #b6e0ff → #e4f3ff → #ffffff` · Primary `#0d5fcc → #1a74e0` · Text `#0f2a44` · Playful accents: pink `#ff4f8b`, sunshine `#ffb21a`, mint `#20c997`, grape `#8b5cff`, orange `#ff8a3d` |
 | Type | Bricolage Grotesque (headings), DM Sans (UI), Atkinson Hyperlegible (easy-read mode) |
 
-`brand/build_brand.py` regenerates the logo, icons, stickers and GIFs (Python, Pillow, fontTools). Cutouts were made with `rembg`.
+`brand/build_logo.py` regenerates the logo and app icons. `brand/build_brand.py` regenerates the stickers and GIFs (Python, Pillow, fontTools). Cutouts were made with `rembg`.

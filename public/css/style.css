@@ -1008,3 +1008,10 @@ kbd { background: #fff; border: 1px solid #c9d8e8; border-bottom-width: 3px; bor
 @keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-5px) rotate(1deg); } }
 .bubble.bare .tick.read, .msg.mine .bubble.bare .tick.read { color: var(--read); }
 .auth-hero .hero-title { max-width: none; font-size: clamp(40px, 4.8vw, 68px); }
+
+/* ---------- v6 · simple wink-bubble logo ---------- */
+.lockup { display: block; }
+.brand-logo { height: 68px; width: auto; display: block; }
+.rail-logo { width: 46px; height: 46px; transform: none; filter: drop-shadow(0 6px 12px rgba(24,92,168,.28)); transition: transform .2s; animation: none; }
+.rail-logo:hover { transform: rotate(-8deg) scale(1.06); }
+@media (max-width: 820px) { .brand-logo { height: 50px; } }
