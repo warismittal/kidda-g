@@ -1,0 +1,8 @@
+node_modules/
+kiddag.db*
+uploads/*
+!uploads/.gitkeep
+private-uploads/
+data/
+.env
+.DS_Store

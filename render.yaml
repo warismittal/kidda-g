@@ -1,0 +1,29 @@
+# Render Blueprint — one-click deploy: https://render.com/deploy?repo=<your GitHub repo URL>
+services:
+  - type: web
+    name: kidda-g
+    runtime: node
+    plan: free                      # free: sleeps after 15 min idle, data resets on redeploy/restart
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true          # random secret, created once
+      - key: DATA_DIR
+        value: ./data
+      # Optional extras (add values in the Render dashboard):
+      - key: ANTHROPIC_API_KEY       # real Kidda AI + best translation
+        sync: false
+      - key: GIPHY_API_KEY           # GIF search
+        sync: false
+    # Keep chats & uploads across restarts: switch plan to "starter" and uncomment
+    # (and set DATA_DIR above to /var/data):
+    # disk:
+    #   name: kidda-data
+    #   mountPath: /var/data
+    #   sizeGB: 1

@@ -1,0 +1,7 @@
+node_modules
+kiddag.db*
+uploads/*
+private-uploads
+data
+.git
+.env

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kidda-G — meet, match, talk</title>
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+  <link rel="apple-touch-icon" href="/img/icon-180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#8fd0ff" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#" id="skip-link">Skip to main content</a>
+  <div id="sr-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-alert" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
+  <!-- ============ AUTH ============ -->
+  <main id="auth" class="auth hidden" aria-label="Welcome to Kidda-G">
+    <button class="a11y-fab" data-a11y-open aria-label="Accessibility settings" title="Accessibility settings">♿</button>
+    <div class="auth-hero">
+      <h1 class="lockup" aria-label="Kidda-G"><img class="logo-mark" src="/img/logo-mark.png" alt="" /><img class="logo-word" src="/img/wordmark.svg" alt="" /></h1>
+      <p class="hero-title">Swipe. Match.<br /><em>Say kidda 👋</em></p>
+      <p>Chat in real time with texts, voice notes, view-once pics, groups and calls — in any language.</p>
+      <div class="hero-photos" aria-hidden="true">
+        <figure class="pc pc-1"><img src="/img/hero-duck.jpg" alt="" /><figcaption>brought you flowers 💐</figcaption></figure>
+        <figure class="pc pc-2"><img src="/img/hero-cats.jpg" alt="" /><figcaption>the squad 😎</figcaption></figure>
+        <figure class="pc pc-3"><img src="/img/hero-hug.jpg" alt="" /><figcaption>besties fr 🫶</figcaption></figure>
+        <div class="match-chip">💙 It's a match!</div>
+        <div class="once-chip"><b>1</b> Photo · view once</div>
+      </div>
+    </div>
+    <div class="auth-card">
+      <div class="tabs">
+        <button class="tab active" data-mode="login">Log in</button>
+        <button class="tab" data-mode="register">Create account</button>
+      </div>
+      <form id="auth-form" autocomplete="on">
+        <div class="reg-only field-row">
+          <label>Name<input name="name" placeholder="Your first name" /></label>
+          <label class="short">Age<input name="age" type="number" min="18" max="100" placeholder="18+" /></label>
+        </div>
+        <div class="reg-only field-row">
+          <label>I am
+            <select name="gender"><option value="male">Man</option><option value="female">Woman</option><option value="other">Non-binary</option></select>
+          </label>
+          <label>Show me
+            <select name="interestedIn"><option value="everyone">Everyone</option><option value="female">Women</option><option value="male">Men</option></select>
+          </label>
+        </div>
+        <label class="login-only">Email, phone or username<input name="identifier" placeholder="you@example.com · +91… · @username" autocomplete="username" /></label>
+        <label class="reg-only">Email<input name="email" type="email" placeholder="you@example.com" autocomplete="email" /></label>
+        <div class="reg-only field-row">
+          <label>Phone <small class="muted">(optional)</small><input name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" /></label>
+          <label>Username <small class="muted">(optional)</small><input name="username" placeholder="@yourname" /></label>
+        </div>
+        <label>Password<input name="password" type="password" required minlength="6" placeholder="••••••" autocomplete="current-password" /></label>
+        <p class="form-error" id="auth-error"></p>
+        <button class="btn primary wide" type="submit" id="auth-submit">Log in</button>
+      </form>
+      <div class="demo">
+        <span>Try a demo account (password <code>kidda123</code>)</span>
+        <div class="demo-list">
+          <button data-demo="aarav@kiddag.dev">Aarav</button>
+          <button data-demo="diya@kiddag.dev">Diya</button>
+          <button data-demo="kabir@kiddag.dev">Kabir</button>
+          <button data-demo="meera@kiddag.dev">Meera</button>
+        </div>
+        <small>Open a second browser (or incognito) as another user to watch it all happen live.</small>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app hidden">
+    <nav class="rail" aria-label="Main navigation">
+      <div class="brand"><img class="rail-logo" src="/img/logo-mark-sm.png" alt="Kidda-G" /></div>
+      <button class="rail-btn" data-view="discover" title="Discover">
+        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.2 5.2 3 1.6-1.8 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        <span>Discover</span>
+      </button>
+      <button class="rail-btn" data-view="chats" title="Chats">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-4.2 3.6c-.3.3-.8 0-.8-.4V5.5z"/></svg>
+        <span>Chats</span><b class="badge hidden" id="chats-badge"></b>
+      </button>
+      <button class="rail-btn" data-view="status" title="Status">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="4 2.2"/><circle cx="12" cy="12" r="4.5"/></svg>
+        <span>Status</span><b class="dot-badge hidden" id="status-badge"></b>
+      </button>
+      <button class="rail-btn" data-view="reels" title="Reels">
+        <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M3.5 8.5h17M8 3.5l2.5 5M13.5 3.5l2.5 5"/><path d="M10.5 12v5l4-2.5z"/></svg>
+        <span>Reels</span>
+      </button>
+      <button class="rail-btn" data-view="communities" title="Communities">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="15" r="2.6"/><circle cx="19" cy="15" r="2.6"/><path d="M8.5 20c.6-2.4 1.9-3.6 3.5-3.6s2.9 1.2 3.5 3.6M12 10v4"/></svg>
+        <span>Community</span>
+      </button>
+      <button class="rail-btn" data-view="contacts" title="Contacts">
+        <svg viewBox="0 0 24 24"><rect x="4" y="3" width="15" height="18" rx="2.5"/><circle cx="11.5" cy="10" r="2.8"/><path d="M7.5 17c.7-2 2.2-3 4-3s3.3 1 4 3M2.5 8h2M2.5 12h2M2.5 16h2"/></svg>
+        <span>Contacts</span>
+      </button>
+      <button class="rail-btn ai" data-view="ai" title="Kidda AI">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg>
+        <span>Kidda AI</span>
+      </button>
+      <button class="rail-btn" data-view="profile" title="Profile">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.2-3.8 4.3-5.5 8-5.5s6.8 1.7 8 5.5"/></svg>
+        <span>Profile</span>
+      </button>
+      <div class="rail-spacer"></div>
+      <button class="rail-btn a11y-btn" data-a11y-open title="Accessibility (Alt+A)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5c2.3.7 4.6 1 7 1s4.7-.3 7-1M12 9.5v4.5M12 14l-3 6.5M12 14l3 6.5"/></svg>
+        <span>Access</span>
+      </button>
+      <div class="rail-me" id="rail-me" title="You"></div>
+    </nav>
+    <main id="main" class="views" tabindex="-1">
+
+    <!-- Discover -->
+    <section class="view" id="view-discover">
+      <header class="view-head">
+        <h2>Discover</h2>
+        <p class="muted">Swipe right to like, left to pass. ↑ for a super like.</p>
+      </header>
+      <div class="deck-wrap">
+        <div class="deck" id="deck"></div>
+        <div class="deck-empty hidden" id="deck-empty">
+          <div class="glow">🔥</div>
+          <h3>You're all caught up</h3>
+          <p class="muted">No one new nearby right now. Check back soon, or go say hi to your matches.</p>
+          <button class="btn ghost" data-go="chats">Open chats</button>
+        </div>
+        <div class="deck-actions">
+          <button class="round pass" id="btn-pass" title="Pass (←)">✕</button>
+          <button class="round super" id="btn-super" title="Super like (↑)">★</button>
+          <button class="round like" id="btn-like" title="Like (→)">❤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chats -->
+    <section class="view chats" id="view-chats">
+      <aside class="sidebar">
+        <div class="side-head">
+          <h2>Chats</h2>
+          <button class="icon-btn" id="btn-new-group" title="New group">
+            <svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.8-3.2 3.2-4.8 6-4.8s5.2 1.6 6 4.8"/><path d="M18 8v6M15 11h6"/></svg>
+          </button>
+        </div>
+        <div class="search"><input id="conv-search" placeholder="Search chats" /></div>
+        <div class="match-strip" id="match-strip"></div>
+        <div class="conv-list" id="conv-list"></div>
+      </aside>
+      <section class="chat" id="chat">
+        <div class="chat-empty" id="chat-empty">
+          <div class="glow">💬</div>
+          <h3>Pick a conversation</h3>
+          <p class="muted">Your matches and groups show up on the left. Everything syncs live.</p>
+        </div>
+        <div class="chat-inner hidden" id="chat-inner">
+          <header class="chat-head">
+            <button class="icon-btn back" id="chat-back" title="Back">‹</button>
+            <div class="chat-peer" id="chat-peer"></div>
+            <div class="chat-actions">
+              <button class="icon-btn" id="btn-voice-call" title="Voice call"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></button>
+              <button class="icon-btn" id="btn-video-call" title="Video call"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5 21 7v10l-5.5-3.5z"/></svg></button>
+              <button class="icon-btn" id="btn-chat-lang" title="Translate & read aloud"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z"/></svg></button>
+              <button class="icon-btn" id="btn-info" title="Info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button>
+            </div>
+          </header>
+          <div class="messages" id="messages"></div>
+          <div class="typing-line" id="typing-line"></div>
+          <div class="reply-bar hidden" id="reply-bar">
+            <div class="reply-bar-body"><b id="reply-name"></b><span id="reply-text"></span></div>
+            <button class="icon-btn" id="reply-cancel">✕</button>
+          </div>
+          <div class="suggest hidden" id="suggest"></div>
+          <div class="announce-note hidden" id="announce-note">📢 Only community admins can send messages</div>
+          <footer class="composer" id="composer">
+            <button class="icon-btn" id="btn-emoji" title="Emoji, GIFs & stickers" aria-haspopup="dialog" aria-controls="xp">☺</button>
+            <div class="attach-menu hidden" id="attach-menu" role="menu" aria-label="Attach">
+              <button role="menuitem" data-attach="media"><span style="background:#8b5cff">🖼</span>Photos & videos</button>
+              <button role="menuitem" data-attach="camera"><span style="background:#ff4f8b">📷</span>Camera</button>
+              <button role="menuitem" data-attach="doc"><span style="background:#1f8bff">📄</span>Document</button>
+              <button role="menuitem" data-attach="location"><span style="background:#20c997">📍</span>Location</button>
+              <button role="menuitem" data-attach="voice"><span style="background:#ff8a3d">🎙</span>Voice recorder</button>
+              <button role="menuitem" data-attach="sticker"><span style="background:#ffb21a">⭐</span>Sticker maker</button>
+              <button role="menuitem" data-attach="gif"><span style="background:#0f2a44">GIF</span>GIF</button>
+            </div>
+            <input type="file" id="camera-input" hidden accept="image/*,video/*" capture="environment" />
+            <input type="file" id="doc-input" hidden accept=".pdf,.doc,.docx,.txt,.zip,.ppt,.pptx,.xls,.xlsx,audio/*" />
+            <button class="icon-btn" id="btn-attach" title="Attach" aria-haspopup="menu" aria-controls="attach-menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M20 11.5 12.4 19a5 5 0 0 1-7.1-7.1l7.8-7.8a3.3 3.3 0 0 1 4.7 4.7l-7.8 7.8a1.7 1.7 0 0 1-2.4-2.4l7.1-7.1"/></svg></button>
+            <button class="icon-btn spark" id="btn-icebreak" title="✨ AI icebreakers">✨</button>
+            <input type="file" id="file-input" hidden accept="image/*,audio/*,video/*,.pdf,.doc,.docx,.txt,.zip" />
+            <label for="msg-input" class="sr-only">Message</label>
+            <textarea id="msg-input" rows="1" placeholder="Message"></textarea>
+            <button class="icon-btn" id="btn-dictate" title="Voice typing" aria-pressed="false">🗣</button>
+            <button class="send" id="btn-send" title="Send"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12l-11.5 1.9z"/></svg></button>
+            <button class="send mic" id="btn-mic" title="Voice note — tap to record, or hold and release to send"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+          </footer>
+          <footer class="recorder hidden" id="recorder" aria-label="Voice recorder">
+            <div class="rec-transcript hidden" id="rec-transcript" aria-live="polite"></div>
+            <div class="rec-hint hidden" id="rec-hint">◀ Slide to cancel · ▲ slide up to lock</div>
+            <button class="icon-btn danger" id="rec-cancel" title="Delete recording">🗑</button>
+            <span class="rec-dot" aria-hidden="true"></span><span id="rec-time" aria-live="off">0:00</span>
+            <div class="rec-wave" id="rec-wave" aria-hidden="true"></div>
+            <div class="rec-review hidden" id="rec-review"></div>
+            <button class="icon-btn" id="rec-pause" title="Pause recording">❚❚</button>
+            <button class="icon-btn" id="rec-stop" title="Stop and review">■</button>
+            <button class="once-toggle" id="rec-once" title="View once" aria-pressed="false">1</button>
+            <button class="send" id="rec-send" title="Send voice note"><svg viewBox="0 0 24 24"><path d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12l-11.5 1.9z"/></svg></button>
+          </footer>
+        </div>
+      </section>
+    </section>
+
+    <!-- Status -->
+    <section class="view split" id="view-status">
+      <aside class="sidebar">
+        <div class="side-head"><h2>Status</h2>
+          <div style="display:flex;gap:4px">
+            <button class="icon-btn" id="btn-status-text" title="Text status">✎</button>
+            <button class="icon-btn" id="btn-status-voice" title="Voice status">🎙</button>
+            <label class="icon-btn" title="Photo or video status"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6H8l1.5-2h5L16 6h1.5A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.3"/></svg><input type="file" id="status-file" accept="image/*,video/*" hidden /></label>
+          </div>
+        </div>
+        <div class="status-list" id="status-list"></div>
+      </aside>
+      <section class="pane-empty">
+        <div class="glow">◌</div>
+        <h3>Status updates</h3>
+        <p class="muted">Share text, photos and videos that disappear after 24 hours. Only people you chat with can see them.</p>
+      </section>
+    </section>
+
+    <!-- Reels -->
+    <section class="view" id="view-reels">
+      <div class="reels-top">
+        <h2>Reels</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button class="icon-btn" id="reels-mute" title="Sound">🔇</button>
+          <label class="btn primary small">＋ Upload reel<input type="file" id="reel-file" accept="video/*,image/*" hidden /></label>
+        </div>
+      </div>
+      <div class="reel-feed" id="reel-feed"></div>
+      <div class="comments-drawer hidden" id="comments-drawer">
+        <div class="cd-head"><b>Comments</b><button class="icon-btn" id="cd-close">✕</button></div>
+        <div class="cd-list" id="cd-list"></div>
+        <form class="cd-form" id="cd-form"><input id="cd-input" placeholder="Add a comment…" maxlength="500" autocomplete="off" /><button class="btn primary small">Post</button></form>
+      </div>
+    </section>
+
+    <!-- Communities -->
+    <section class="view split" id="view-communities">
+      <aside class="sidebar">
+        <div class="side-head"><h2>Communities</h2><button class="icon-btn" id="btn-new-community" title="New community">＋</button></div>
+        <div class="comm-list" id="comm-list"></div>
+      </aside>
+      <section class="comm-detail" id="comm-detail">
+        <div class="pane-empty">
+          <div class="glow">🏕️</div>
+          <h3>Communities</h3>
+          <p class="muted">Bring related groups together under one roof, with an announcements channel for admins. Explore one on the left or start your own.</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- Contacts -->
+    <section class="view" id="view-contacts">
+      <header class="view-head contacts-head">
+        <div><h2>Contacts</h2><p class="muted">Find people by username, phone number or email. You can chat with contacts without matching.</p></div>
+        <button class="btn primary" id="btn-add-contact">＋ Add contact</button>
+      </header>
+      <div class="contacts-wrap">
+        <div class="contacts-main">
+          <div class="search big"><input id="contact-search" placeholder="Search @username, phone or email…" autocomplete="off" /></div>
+          <div id="search-results"></div>
+          <p class="muted small-cap" style="margin:18px 0 8px">Your contacts</p>
+          <div id="contact-list" class="contact-grid"></div>
+        </div>
+        <aside class="panel invite-card" id="invite-card"></aside>
+      </div>
+    </section>
+
+    <!-- Profile -->
+    <section class="view" id="view-profile">
+      <header class="view-head">
+        <h2>Your profile</h2>
+        <p class="muted">This is what people see on your card.</p>
+      </header>
+      <div class="profile-grid">
+        <form id="profile-form" class="panel">
+          <div class="photo-edit">
+            <div id="profile-photo"></div>
+            <label class="btn ghost small">Change photo<input type="file" accept="image/*" id="photo-input" hidden /></label>
+          </div>
+          <div class="field-row">
+            <label>Name<input name="name" required /></label>
+            <label class="short">Age<input name="age" type="number" min="18" max="100" /></label>
+          </div>
+          <div class="field-row">
+            <label>I am<select name="gender"><option value="male">Man</option><option value="female">Woman</option><option value="other">Non-binary</option></select></label>
+            <label>Show me<select name="interestedIn"><option value="everyone">Everyone</option><option value="female">Women</option><option value="male">Men</option></select></label>
+          </div>
+          <div class="field-row">
+            <label>Username<input name="username" placeholder="yourname" /></label>
+            <label>Phone<input name="phone" type="tel" placeholder="+91…" /></label>
+          </div>
+          <label>City<input name="city" placeholder="Where are you based?" /></label>
+          <label>About <small class="muted">(shown in chats & contacts)</small><input name="about" maxlength="140" placeholder="Hey there! I am using Kidda-G." /></label>
+          <label><span class="label-row">Bio <button type="button" class="btn ghost small" id="btn-ai-bio">✨ Write it with AI</button></span><textarea name="bio" rows="3" maxlength="500" placeholder="Say something that starts a conversation"></textarea></label>
+          <label>My language <small class="muted">(messages translate into this)</small><select name="lang" id="lang-select"></select></label>
+          <div class="voice-intro" id="voice-intro" role="group" aria-labelledby="vi-title">
+            <div><b id="vi-title">🎙 Voice intro</b><small class="muted">Up to 30 seconds — plays on your Discover card</small></div>
+            <div class="vi-actions" id="vi-actions"></div>
+          </div>
+          <label>Interests <small class="muted">(press Enter to add)</small>
+            <div class="chips-input" id="interests-input"><input placeholder="e.g. Trekking" /></div>
+          </label>
+          <div class="row-end">
+            <div style="display:flex;gap:8px"><button type="button" class="btn ghost" id="btn-logout">Log out</button><button type="button" class="btn ghost" data-a11y-open>♿ Accessibility</button></div>
+            <button class="btn primary" type="submit">Save profile</button>
+          </div>
+        </form>
+        <div class="preview-wrap">
+          <p class="muted small-cap">Card preview</p>
+          <div id="profile-preview" class="preview-card"></div>
+        </div>
+      </div>
+    </section>
+    </main>
+  </div>
+
+  <!-- ============ OVERLAYS ============ -->
+  <div class="modal hidden" id="modal"><div class="modal-card" id="modal-card" role="dialog" aria-modal="true"></div></div>
+
+  <div class="match-overlay hidden" id="match-overlay">
+    <div class="match-card">
+      <h1><em>It's a match!</em></h1>
+      <p id="match-text"></p>
+      <div class="match-avatars" id="match-avatars"></div>
+      <button class="btn primary wide" id="match-chat">Send a message</button>
+      <button class="btn ghost wide" id="match-close">Keep swiping</button>
+    </div>
+  </div>
+
+  <div class="call hidden" id="call">
+    <video id="remote-video" autoplay playsinline muted></video>
+    <video id="local-video" autoplay playsinline muted></video>
+    <audio id="remote-audio" autoplay></audio>
+    <div class="call-info">
+      <div id="call-avatar"></div>
+      <h2 id="call-name"></h2>
+      <p id="call-status">Calling…</p>
+    </div>
+    <div class="call-controls">
+      <button class="round ctl" id="call-mute" title="Mute">🎙</button>
+      <button class="round ctl" id="call-cam" title="Camera">📷</button>
+      <button class="round ctl" id="call-speaker" title="Speaker">🔈</button>
+      <button class="round ctl end" id="call-end" title="End call">✆</button>
+    </div>
+  </div>
+
+  <div class="incoming hidden" id="incoming">
+    <div id="incoming-avatar"></div>
+    <div><b id="incoming-name"></b><p id="incoming-kind" class="muted"></p></div>
+    <button class="round ctl end small" id="incoming-reject" title="Decline">✕</button>
+    <button class="round ctl accept small" id="incoming-accept" title="Accept">✆</button>
+  </div>
+
+  <div class="story hidden" id="story">
+    <div class="story-frame" id="story-frame">
+      <div class="story-bars" id="story-bars"></div>
+      <div class="story-head" id="story-head"></div>
+      <div class="story-content" id="story-content"></div>
+      <button class="story-nav prev" id="story-prev" aria-label="Previous"></button>
+      <button class="story-nav next" id="story-next" aria-label="Next"></button>
+      <div class="story-foot" id="story-foot"></div>
+    </div>
+    <button class="story-close" id="story-close">✕</button>
+  </div>
+
+  <div class="once-viewer hidden" id="once-viewer">
+    <div class="once-top"><span class="once-badge">1</span><div><b id="once-from"></b><small>View once · disappears when you close it</small></div><button class="story-close" id="once-close" style="position:static">✕</button></div>
+    <div class="once-media" id="once-media"></div>
+    <p class="once-caption" id="once-caption"></p>
+  </div>
+
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-label="Photo"><img id="lightbox-img" alt="" /></div>
+  <div class="xp hidden" id="xp" role="dialog" aria-label="Emoji, GIFs and stickers">
+    <div class="xp-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="emoji" aria-selected="true">😊 Emoji</button>
+      <button type="button" role="tab" data-tab="gif" aria-selected="false">GIF</button>
+      <button type="button" role="tab" data-tab="sticker" aria-selected="false">⭐ Stickers</button>
+    </div>
+    <div class="xp-search"><input id="xp-search" placeholder="Search all emoji" aria-label="Search" autocomplete="off" /></div>
+    <div class="xp-cats" id="xp-cats"></div>
+    <div class="xp-body" id="xp-body" tabindex="-1"></div>
+    <div class="xp-foot" id="xp-foot"></div>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
