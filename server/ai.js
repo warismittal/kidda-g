@@ -21,8 +21,14 @@ module.exports = (ctx) => {
   }
   bots.add(bot.id);
 
-  const provider = process.env.ANTHROPIC_API_KEY ? 'anthropic' : process.env.OPENAI_API_KEY ? 'openai' : 'offline';
-  console.log(`✨ Kidda AI provider: ${provider}`);
+  // Ignore empty/placeholder values ("none", "null", "-") so a dummy key never hides a real one.
+  const clean = (v) => { v = String(v || '').trim(); return v && !/^(none|null|undefined|n\/?a|-|x|0|false)$/i.test(v) ? v : ''; };
+  const KEYS = { openai: clean(process.env.OPENAI_API_KEY), anthropic: clean(process.env.ANTHROPIC_API_KEY) };
+  // Try every configured provider in order; if one fails, the next is used, then the offline helper.
+  const providers = [KEYS.openai && 'openai', KEYS.anthropic && 'anthropic'].filter(Boolean);
+  const provider = providers[0] || 'offline';
+  const mask = (k) => (k ? `${k.slice(0, 4)}…${k.slice(-4)}` : '');
+  console.log(`✨ Kidda AI provider: ${provider}${providers.length ? ` (${providers.map((p) => `${p} key ${mask(KEYS[p])}`).join(', ')}; model ${process.env.AI_MODEL || 'default'}${KEYS.openai ? `; base ${process.env.OPENAI_BASE_URL || 'api.openai.com'}` : ''})` : ' — add OPENAI_API_KEY or ANTHROPIC_API_KEY for real answers'}`);
 
   /* ---------- make sure every user has a chat with the bot ---------- */
   function ensureChat(userId) {
@@ -41,25 +47,50 @@ module.exports = (ctx) => {
 
   /* ---------- LLM call ---------- */
   async function complete(system, messages, maxTokens = 600) {
-    if (provider === 'anthropic') {
+    let lastErr = null;
+    for (const p of providers) {
+      try {
+        const out = await callProvider(p, system, messages, maxTokens);
+        if (out) return out;
+        lastErr = new Error(`${p} returned an empty reply`);
+      } catch (e) {
+        lastErr = e;
+        console.error(`AI provider failed (${p}): ${e.message}`);
+      }
+    }
+    if (lastErr) throw lastErr;
+    return null;
+  }
+
+  async function callProvider(which, system, messages, maxTokens) {
+    if (which === 'anthropic') {
       const r = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
-        headers: { 'content-type': 'application/json', 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-        body: JSON.stringify({ model: process.env.AI_MODEL || 'claude-haiku-5-5', max_tokens: maxTokens, system, messages }),
+        headers: { 'content-type': 'application/json', 'x-api-key': KEYS.anthropic, 'anthropic-version': '2023-06-01' },
+        body: JSON.stringify({ model: (KEYS.openai ? process.env.ANTHROPIC_MODEL : process.env.AI_MODEL) || 'claude-haiku-5-5', max_tokens: maxTokens, system, messages }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error?.message || `Anthropic error ${r.status}`);
       return j.content.filter((b) => b.type === 'text').map((b) => b.text).join('').trim();
     }
-    if (provider === 'openai') {
+    if (which === 'openai') {
       const base = (process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/$/, '');
-      const r = await fetch(`${base}/chat/completions`, {
+      // Gemini "thinking" models spend output tokens on reasoning first: ask for low effort and give more room.
+      const thinking = /googleapis|gemini/i.test(base + (process.env.AI_MODEL || ''));
+      const call = (extra) => fetch(`${base}/chat/completions`, {
         method: 'POST',
-        headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.OPENAI_API_KEY}` },
-        body: JSON.stringify({ model: process.env.AI_MODEL || 'gpt-4o-mini', max_tokens: maxTokens, messages: [{ role: 'system', content: system }, ...messages] }),
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${KEYS.openai}` },
+        body: JSON.stringify({
+          model: process.env.AI_MODEL || 'gpt-4o-mini',
+          max_tokens: thinking ? Math.max(2048, maxTokens * 4) : maxTokens,
+          messages: [{ role: 'system', content: system }, ...messages],
+          ...extra,
+        }),
       });
+      let r = await call(thinking ? { reasoning_effort: 'low' } : {});
+      if (!r.ok && thinking && r.status === 400) r = await call({}); // model doesn't accept reasoning_effort
       const j = await r.json();
-      if (!r.ok) throw new Error(j.error?.message || `AI error ${r.status}`);
+      if (!r.ok) throw new Error(j.error?.message || j[0]?.error?.message || `AI error ${r.status}`);
       return (j.choices?.[0]?.message?.content || '').trim();
     }
     return null;

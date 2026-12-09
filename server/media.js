@@ -15,6 +15,10 @@ const GIF_TAGS = {
   'lol-shake': 'lol lmao funny laugh haha cats', 'omw': 'omw on my way coming late', 'squad-nod': 'squad cool vibe yes nod friends',
 };
 
+const clean = (v) => { v = String(v || '').trim(); return v && !/^(none|null|undefined|n\/?a|-|x|0|false)$/i.test(v) ? v : ''; };
+const GIPHY = clean(process.env.GIPHY_API_KEY);
+const TENOR = clean(process.env.TENOR_API_KEY);
+
 module.exports = (ctx) => {
   const { app, db, auth, io, hooks, getMessage } = ctx;
 
@@ -45,10 +49,10 @@ module.exports = (ctx) => {
     const q = String(req.query.q || '').trim().slice(0, 50);
     const local = builtin(q);
     try {
-      if (process.env.GIPHY_API_KEY) {
+      if (GIPHY) {
         const url = q
-          ? `https://api.giphy.com/v1/gifs/search?api_key=${process.env.GIPHY_API_KEY}&q=${encodeURIComponent(q)}&limit=24&rating=pg-13`
-          : `https://api.giphy.com/v1/gifs/trending?api_key=${process.env.GIPHY_API_KEY}&limit=24&rating=pg-13`;
+          ? `https://api.giphy.com/v1/gifs/search?api_key=${GIPHY}&q=${encodeURIComponent(q)}&limit=24&rating=pg-13`
+          : `https://api.giphy.com/v1/gifs/trending?api_key=${GIPHY}&limit=24&rating=pg-13`;
         const j = await (await fetch(url, { signal: AbortSignal.timeout(6000) })).json();
         const items = (j.data || []).map((g) => ({
           id: g.id, title: g.title,
@@ -57,9 +61,9 @@ module.exports = (ctx) => {
         })).filter((g) => g.url);
         return res.json({ provider: 'giphy', items, builtin: local });
       }
-      if (process.env.TENOR_API_KEY) {
+      if (TENOR) {
         const base = 'https://tenor.googleapis.com/v2';
-        const url = `${base}/${q ? 'search' : 'featured'}?key=${process.env.TENOR_API_KEY}&client_key=kidda-g&limit=24&contentfilter=medium&media_filter=gif,tinygif${q ? `&q=${encodeURIComponent(q)}` : ''}`;
+        const url = `${base}/${q ? 'search' : 'featured'}?key=${TENOR}&client_key=kidda-g&limit=24&contentfilter=medium&media_filter=gif,tinygif${q ? `&q=${encodeURIComponent(q)}` : ''}`;
         const j = await (await fetch(url, { signal: AbortSignal.timeout(6000) })).json();
         const items = (j.results || []).map((g) => ({ id: g.id, title: g.content_description, url: g.media_formats?.gif?.url, preview: g.media_formats?.tinygif?.url })).filter((g) => g.url);
         return res.json({ provider: 'tenor', items, builtin: local });
