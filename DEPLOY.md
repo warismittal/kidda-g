@@ -31,7 +31,8 @@ HTTPS is included, so the mic, camera, calls and location all work, including on
 | `GIPHY_API_KEY` or `TENOR_API_KEY` | GIF search |
 
 ### Free-plan limits
-- The app **sleeps after 15 min idle**, so the first visit after that takes about 50 seconds to wake up.
+- Free instances normally **sleep after 15 min idle**. Kidda-G stops that by pinging its own `/healthz` every 10 min (`server/keepalive.js`, uses Render's automatic `RENDER_EXTERNAL_URL`). One service running 24/7 fits in Render's 750 free hours a month. Turn it off with env var `KEEPALIVE=off`.
+- Data (chats, uploads) still resets when you **redeploy**. For permanent data use Starter + a disk.
 - **There's no persistent disk**, so chats, uploads and new accounts **reset whenever the service restarts or redeploys**. The demo data reloads automatically each time.
 - **To keep data:** in `render.yaml`, switch `plan: starter` (about $7 a month), uncomment the `disk:` block, and set `DATA_DIR` to `/var/data`.
 - Calls connect peer-to-peer using public STUN servers. Most networks work; very strict ones need a TURN server (see the README).

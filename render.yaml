@@ -3,7 +3,7 @@ services:
   - type: web
     name: kidda-g
     runtime: node
-    plan: free                      # free: sleeps after 15 min idle, data resets on redeploy/restart
+    plan: free                      # free: kept awake by server/keepalive.js; data resets on redeploy
     buildCommand: npm ci --omit=dev
     startCommand: node server/index.js
     healthCheckPath: /healthz

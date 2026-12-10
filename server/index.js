@@ -748,4 +748,7 @@ if (process.env.SEED_ON_EMPTY !== '0' && db.prepare('SELECT COUNT(*) n FROM user
   require('./seed');
 }
 if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) console.warn('⚠️  JWT_SECRET is not set — using the insecure dev default. Set it in your host settings.');
-server.listen(PORT, () => console.log(`👋 Kidda-G running at http://localhost:${PORT} (data in ${DATA_DIR})`));
+server.listen(PORT, () => {
+  console.log(`👋 Kidda-G running at http://localhost:${PORT} (data in ${DATA_DIR})`);
+  require('./keepalive')();
+});

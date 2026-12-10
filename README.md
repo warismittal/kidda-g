@@ -216,6 +216,7 @@ uploads/     user media (git-ignored)
 | `DATA_DIR` | project folder | Where the database, uploads and view-once media are stored. Point it at a persistent disk in production. |
 | `SEED_ON_EMPTY` | `1` | Loads the demo data on first boot when the database is empty. Set `0` to start blank. |
 | `JWT_SECRET` | dev secret | **set this in production** |
+| `KEEPALIVE` | on (when `RENDER_EXTERNAL_URL` or `KEEPALIVE_URL` is set) | `off` stops the self-ping that keeps free Render awake |
 | `DB_PATH` | `./kiddag.db` | |
 | `ANTHROPIC_API_KEY` | – | Turns on Claude for Kidda AI |
 | `OPENAI_API_KEY` / `OPENAI_BASE_URL` | – / OpenAI | Any OpenAI-compatible provider. For Gemini, use base URL `https://generativelanguage.googleapis.com/v1beta/openai`; for Groq, `https://api.groq.com/openai/v1`. |
