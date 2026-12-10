@@ -127,6 +127,14 @@ To see the real-time features, open a **second browser or an incognito window** 
 - **Voice intro** on your profile (up to 30 seconds) plays from your Discover card. **Voice statuses** are 24-hour audio statuses.
 - The attach menu (📎) also has the voice recorder, camera, documents, location, the sticker maker and GIFs.
 
+**🔒 Screenshot shield**
+- Private content is hidden **the instant a screenshot shortcut starts**: ⌘⇧3/4/5 on Mac, and Win+Shift+S or PrintScreen on Windows. PrintScreen also wipes the clipboard.
+- Chats, view-once media, statuses and reels **blur whenever Kidda-G loses focus**, for example when a snipping tool, screen-recording picker or app switcher takes over.
+- **The other person is alerted**: "📸 Waris may have taken a screenshot" appears in the chat, or as a toast for statuses.
+- **View-once media is watermarked** with the viewer's @username and the time.
+- Right-click saving, dragging, long-press saving and downloading media are blocked, and **printing / print-to-PDF is disabled**.
+- Limits: no website can fully stop screenshots. Phones don't let websites detect or block them, and anyone can photograph a screen. Only a native Android app can truly block screenshots.
+
 **♿ Accessibility (for everyone)**
 - Accessibility settings open with the ♿ button (also on the login screen) or **Alt + A**:
   - text size (up to 150%)

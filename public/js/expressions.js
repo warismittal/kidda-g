@@ -71,8 +71,8 @@ export function initExpressions(ctx) {
         html = hits.length ? `<div class="xp-grid">${hits.map(btn).join('')}</div>` : `<p class="muted xp-empty">No emoji for “${esc(q)}”</p>`;
         cats.innerHTML = '';
       } else {
-        const rec = recents();
-        if (rec.length) html += `<h4 id="xpg-r">Recently used</h4><div class="xp-grid">${rec.map((u) => `<button type="button" data-emoji="${u}" aria-label="${u}">${u}</button>`).join('')}</div>`;
+        const rec = recents().length ? recents() : ['😂', '❤️', '😍', '🥺', '🔥', '✨', '👍', '🙏', '😭', '💀', '🫶', '😊', '🥰', '😎', '🤭', '💯'];
+        if (rec.length) html += `<h4 id="xpg-r">${recents().length ? 'Recently used' : 'Popular'}</h4><div class="xp-grid">${rec.map((u) => `<button type="button" data-emoji="${u}" aria-label="${u}">${u}</button>`).join('')}</div>`;
         d.groups.forEach((g, gi) => {
           if (!g) return;
           const list = d.emoji.filter((e) => e.g === gi);

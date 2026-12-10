@@ -690,6 +690,7 @@ io.on('connection', (socket) => {
     const conv = db.prepare("SELECT * FROM conversations WHERE id = ? AND type = 'direct'").get(convId);
     if (!conv || !isMember.get(convId, uid)) return ack({ error: 'Calls work in 1:1 chats' });
     const other = membersOf.all(convId).find((m) => m.user_id !== uid);
+    if (other.is_bot) return ack({ error: "Kidda AI can't take calls — try sending a voice note instead 🎙" });
     if (!isOnline(other.user_id)) {
       calls.set('x', { from: uid, to: other.user_id, conversationId: convId, kind });
       finishCall('x', 'offline');

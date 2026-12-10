@@ -1015,3 +1015,19 @@ kbd { background: #fff; border: 1px solid #c9d8e8; border-bottom-width: 3px; bor
 .rail-logo { width: 46px; height: 46px; transform: none; filter: drop-shadow(0 6px 12px rgba(24,92,168,.28)); transition: transform .2s; animation: none; }
 .rail-logo:hover { transform: rotate(-8deg) scale(1.06); }
 @media (max-width: 820px) { .brand-logo { height: 50px; } }
+
+/* ---------- v7 · screenshot shield ---------- */
+.shield { position: fixed; inset: 0; z-index: 150; display: none; place-items: center; background: rgba(234, 245, 255, .55); -webkit-backdrop-filter: blur(28px) saturate(140%); backdrop-filter: blur(28px) saturate(140%); }
+.shield > div { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; background: rgba(255,255,255,.9); padding: 22px 30px; border-radius: 24px; box-shadow: var(--glass-shadow); }
+.shield span { font-size: 40px; }
+.shield small { color: var(--muted); }
+html.shielded .shield { display: grid; }
+html.shielded .messages, html.shielded .once-media, html.shielded .story-content, html.shielded .reel-box, html.shielded #lightbox img, html.shielded .conv-last { filter: blur(24px); }
+/* no selecting / long-press saving of media */
+.messages img, .messages video, .once-viewer, .story-content, .reel-box, .card .photo, #lightbox img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+.once-media { position: relative; }
+.watermark { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: flex; flex-wrap: wrap; align-content: space-around; justify-content: space-around; gap: 34px 50px; transform: rotate(-24deg) scale(1.5); opacity: .22; }
+.watermark span { color: #fff; font-weight: 700; font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,.9); white-space: nowrap; }
+@media print { body > * { display: none !important; } body::after { content: 'Printing is disabled in Kidda-G 🔒'; display: block; padding: 40px; font: 700 20px sans-serif; } }
+/* bigger quick-reaction bar */
+.msg-tools .react-pop { flex-wrap: wrap; width: 236px; justify-content: center; border-radius: 18px; padding: 4px; }

@@ -91,6 +91,23 @@ module.exports = (ctx) => {
       db.prepare('UPDATE messages SET lat = ?, lng = ? WHERE id = ?').run(lat, lng, m.id);
       io.to(`conv:${m.conversation_id}`).emit('message:updated', getMessage(m.id));
     });
+    // 📸 screenshot attempts → tell the other side (rate-limited)
+    let lastShot = 0;
+    socket.on('screenshot', ({ kind, conversationId, ownerId } = {}) => {
+      if (Date.now() - lastShot < 8000) return;
+      lastShot = Date.now();
+      const me = socket.user;
+      if (kind === 'status') {
+        const owner = Number(ownerId);
+        if (owner && owner !== me.id) io.to(`user:${owner}`).emit('screenshot', { name: me.name, kind });
+        return;
+      }
+      const convId = Number(conversationId);
+      if (!convId || !db.prepare('SELECT 1 FROM members WHERE conversation_id = ? AND user_id = ?').get(convId, me.id)) return;
+      const msg = ctx.insertMessage({ conversationId: convId, type: 'system', body: `📸 ${me.name} may have taken a screenshot${kind === 'view-once' ? ' of view-once media' : ''}` });
+      io.to(`conv:${convId}`).emit('message:new', msg);
+      socket.to(`conv:${convId}`).emit('screenshot', { name: me.name, kind });
+    });
     socket.on('location:stop', ({ messageId } = {}) => {
       const m = db.prepare("SELECT * FROM messages WHERE id = ? AND sender_id = ? AND type = 'location'").get(Number(messageId), uid);
       if (!m || !m.live_until) return;

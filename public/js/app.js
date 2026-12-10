@@ -11,6 +11,7 @@ import { initContacts } from './contacts.js';
 import { initExpressions } from './expressions.js';
 import { initLocation } from './location.js';
 import { initA11y, a11y, announce, openPanel as openA11y } from './a11y.js';
+import { initShield } from './shield.js';
 import { startRecording, canTranscribe, canRecord, speechLocale } from './recorder.js';
 
 let xp = null;   // emoji / GIF / sticker panel
@@ -47,7 +48,7 @@ const targetLang = (convId) => chatPrefs(convId).lang || state.me?.lang || 'en';
 const translatable = (m) => m && !m.viewOnce && !m.deleted && typeof m.id === 'number' && !!m.body && ['text', 'image', 'video', 'file', 'reel'].includes(m.type);
 const VIEWS = ['discover', 'chats', 'status', 'reels', 'communities', 'contacts', 'profile'];
 
-const REACTIONS = ['❤️', '😂', '😮', '😢', '🙏', '👍'];
+const REACTIONS = ['❤️', '😂', '😍', '🥺', '😮', '😢', '🔥', '👍', '🙏', '🫶', '💀', '🎉', '💯', '😡'];
 const isMobile = () => matchMedia('(max-width: 820px)').matches;
 
 /* ================================================================== AUTH */
@@ -123,6 +124,7 @@ async function start(me, isNew = false) {
   ctx.sendMessage = (payload, convId, onAck) => send(payload, convId || state.activeId, onAck);
   xp = initExpressions(ctx);
   loc = initLocation(ctx);
+  initShield(ctx);
   const [view, id] = location.hash.slice(1).split('/');
   setView(isNew ? 'profile' : VIEWS.includes(view) ? view : 'discover');
   if (view === 'chats' && id && state.convs.has(Number(id))) openChat(Number(id));
@@ -619,7 +621,7 @@ function bodyHTML(m) {
   if (m.viewOnce) return onceHTML(m);
   switch (m.type) {
     case 'video':
-      return `<video class="media" src="${esc(m.mediaUrl)}" controls preload="metadata" playsinline></video>${m.body ? `<div class="txt">${linkify(m.body)}</div>` : ''}`;
+      return `<video class="media" src="${esc(m.mediaUrl)}" controls controlslist="nodownload" disablepictureinpicture preload="metadata" playsinline></video>${m.body ? `<div class="txt">${linkify(m.body)}</div>` : ''}`;
     case 'image':
       return `<img class="media" src="${esc(m.mediaUrl)}" alt="Photo from ${esc(m.senderId === state.me.id ? 'you' : m.senderName || 'contact')}${m.body ? ': ' + esc(m.body) : ''}" loading="lazy" data-zoom />${m.body ? `<div class="txt">${linkify(m.body)}</div>` : ''}`;
     case 'audio':
@@ -1056,6 +1058,8 @@ function attachPreview(file, type, convId) {
 
 /* ---------- view once ---------- */
 let onceToken = null;
+let onceConv = null;
+ctx.onceConvId = () => onceConv;
 async function openOnce(m) {
   try {
     const res = await api(`/messages/${m.id}/open`, { method: 'POST' });
@@ -1064,6 +1068,8 @@ async function openOnce(m) {
     if (res.type === 'image') media.innerHTML = `<img src="${res.url}" alt="" draggable="false" />`;
     else if (res.type === 'video') media.innerHTML = `<video src="${res.url}" autoplay playsinline controls controlslist="nodownload noplaybackrate" disablepictureinpicture></video>`;
     else media.innerHTML = `<div class="voice"><audio src="${res.url}" autoplay controls controlslist="nodownload noplaybackrate" style="width:100%"></audio></div>`;
+    media.insertAdjacentHTML('beforeend', ctx.watermark?.() || '');
+    onceConv = m.conversationId;
     $('#once-from').textContent = m.senderName || 'View once';
     $('#once-caption').textContent = res.body || '';
     $('#once-viewer').classList.remove('hidden');
@@ -1278,6 +1284,13 @@ function userRow(u, extra = '') {
 function openInfo() {
   const c = state.convs.get(state.activeId);
   if (!c) return;
+  if (c.isBot) {
+    const u = c.members.find((m) => m.id === c.otherUserId) || {};
+    openModal(`<div class="modal-head">${avatar(u, 84)}<h3>Kidda AI ✨</h3><p class="muted" style="margin:0">${esc(u.bio || 'Your dating & conversation coach.')}</p></div>
+      <p class="muted" style="margin:0">Ask for icebreakers, bio help, first-date ideas or how to reply. Voice notes work too (with transcripts on).</p>
+      <div class="modal-actions"><button class="btn primary" data-close>Got it</button></div>`);
+    return;
+  }
   if (c.type === 'direct') {
     const u = c.members.find((m) => m.id === c.otherUserId);
     openModal(`

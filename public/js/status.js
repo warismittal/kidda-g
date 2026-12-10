@@ -111,6 +111,7 @@ export function initStatus(ctx) {
   };
 
   /* ---------- viewer ---------- */
+  ctx.storyOwnerId = () => (viewer ? viewer.groups[viewer.gi].user.id : null);
   function open(groups, gi, ii) {
     viewer = { groups, gi, ii };
     $('#story').classList.remove('hidden');
