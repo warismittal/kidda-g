@@ -6,3 +6,5 @@ private-uploads/
 data/
 .env
 .DS_Store
+.kidda-update.zip
+.old-data/

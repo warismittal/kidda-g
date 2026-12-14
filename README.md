@@ -6,6 +6,18 @@ Kidda-G combines swipe matching with a full real-time messenger. You swipe to ma
 
 **Stack:** Node.js · Express · Socket.io · SQLite (better-sqlite3) · WebRTC · vanilla JS (ES modules). The frontend needs no build step.
 
+## ▶️ Run it (one command)
+
+```bash
+cd ~/Downloads/kidda-g
+./run.sh            # or double-click start.command in Finder, or: npm run go
+```
+
+It installs what's missing, creates `.env`, picks a free port and opens the browser.
+Log in as `aarav@kiddag.dev` / `kidda123`; for a second user use an Incognito window with `diya@kiddag.dev` / `kidda123`.
+`./run.sh --fresh` resets local chats back to the demo data (old data is moved to `.old-data/`).
+For real AI answers, put a Gemini key or the Ollama settings into `.env` (see `.env.example`).
+
 ## Deploy
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/warismittal/kidda-g)

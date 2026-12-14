@@ -1,3 +1,4 @@
+require('./env');
 const path = require('path');
 const fs = require('fs');
 const http = require('http');
@@ -23,7 +24,13 @@ const io = new Server(server, { maxHttpBufferSize: 1e6 });
 app.set('trust proxy', 1); // behind Render / Railway / Fly proxies (https, real client IP)
 app.use(express.json({ limit: '1mb' }));
 app.get('/healthz', (_req, res) => res.json({ ok: true }));
-app.use(express.static(path.join(__dirname, '..', 'public')));
+// Always re-check html/js/css so new versions show up on a normal refresh.
+app.use(express.static(path.join(__dirname, '..', 'public'), {
+  setHeaders: (res, file) => {
+    if (/\.(html|js|css|json|webmanifest)$/.test(file)) res.setHeader('Cache-Control', 'no-cache');
+    else res.setHeader('Cache-Control', 'public, max-age=86400');
+  },
+}));
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d' }));
 
 /* ------------------------------------------------------------------ helpers */

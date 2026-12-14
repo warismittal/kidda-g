@@ -1,9 +1,11 @@
 {
   "name": "kidda-g",
   "version": "1.0.0",
-  "description": "Kidda-G \u2014 a dating app with WhatsApp-style real-time chat, groups, voice notes and calls",
+  "description": "Kidda-G — a dating app with WhatsApp-style real-time chat, groups, voice notes and calls",
   "main": "server/index.js",
   "scripts": {
+    "go": "bash run.sh",
+    "fresh": "bash run.sh --fresh",
     "start": "node server/index.js",
     "dev": "node --watch server/index.js",
     "seed": "node server/seed.js",
