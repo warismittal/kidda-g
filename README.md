@@ -24,7 +24,7 @@ For real AI answers, put a Gemini key or the Ollama settings into `.env` (see `.
 
 Push this folder to GitHub, then click the button. Full steps, free-plan limits and other hosts are in **[DEPLOY.md](DEPLOY.md)**.
 
-## Quick start
+## Quick Start
 
 ```bash
 npm install
