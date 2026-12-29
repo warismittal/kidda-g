@@ -18,7 +18,7 @@ Log in as `aarav@kiddag.dev` / `kidda123`; for a second user use an Incognito wi
 `./run.sh --fresh` resets local chats back to the demo data (old data is moved to `.old-data/`).
 For real AI answers, put a Gemini key or the Ollama settings into `.env` (see `.env.example`).
 
-## Deploy
+## Deploy:
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/warismittal/kidda-g)
 
